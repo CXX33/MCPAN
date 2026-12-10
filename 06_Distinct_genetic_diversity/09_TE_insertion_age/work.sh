@@ -98,10 +98,10 @@ do
 	for chrom in {1..12}
 	do
 ## Conversion
-		quick_qsub =geva1= {-q fat_3T_new -l nodes=1:ppn=1} "/home/chenxinxiu/software/geva-master/geva_v1beta --vcf shapeit4/${w}.${chrom}.phased.vcf --rec 1e-8 --out geva_Conversion/${w}.${chrom}"
+		quick_qsub =geva1= {-q fat_3T_new -l nodes=1:ppn=1} "~/software/geva-master/geva_v1beta --vcf shapeit4/${w}.${chrom}.phased.vcf --rec 1e-8 --out geva_Conversion/${w}.${chrom}"
 		less -S geva_Conversion/${w}.${chrom}.marker.txt | sed '1d' | awk '{print $3}' > geva_Execution/${w}.${chrom}.pos
 ## Execution
-		quick_qsub =geva= {-q fat_3T_new -l nodes=1:ppn=1} "/home/chenxinxiu/software/geva-master/geva_v1beta -i geva_Conversion/${w}.${chrom}.bin -o geva_Execution/${w}.${chrom} --positions  geva_Execution/${w}.${chrom}.pos  --Ne 300000 --mut 7e-9 --hmm /home/chenxinxiu/software/geva-master/hmm/hmm_initial_probs.txt /home/chenxinxiu/software/geva-master/hmm/hmm_emission_probs.txt"
+		quick_qsub =geva= {-q fat_3T_new -l nodes=1:ppn=1} "~/software/geva-master/geva_v1beta -i geva_Conversion/${w}.${chrom}.bin -o geva_Execution/${w}.${chrom} --positions  geva_Execution/${w}.${chrom}.pos  --Ne 300000 --mut 7e-9 --hmm ~/software/geva-master/hmm/hmm_initial_probs.txt ~/software/geva-master/hmm/hmm_emission_probs.txt"
 		cat geva_Execution/${w}.${chrom}.sites.txt >> ${w}.sites.txt
 		./01_extract_age.py  geva_Execution/${w}.${chrom}.sites.txt geva_Execution/${w}.${chrom}.sites.final.txt
 		cat geva_Execution/${w}.${chrom}.sites.final.txt >> ${w}.sites.final.xls

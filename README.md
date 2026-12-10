@@ -3,7 +3,7 @@
 Melon graph-based pangenome: a chromosome-level, graph-based pangenome
 of melon (Cucumis melo) with genome assembly, gene annotation,
 pan-genome construction, centromere analysis and population-scale
-structural variant (SV) analyses (SV/SNP/TE genotyping, phylogenetics,
+structural variant (SV) analyses (SV genotyping, phylogenetics,
 GWAS).
 
 ---

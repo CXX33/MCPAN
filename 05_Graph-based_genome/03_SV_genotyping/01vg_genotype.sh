@@ -70,7 +70,6 @@
 script=../01_SV_identification/script
 mkdir gam_file
 cat MS_MC_accession.WGS.list | while read i
-cat supply.list | while read i 
 do
        R1=`echo $i | awk '{print $1}'`
        R2=`echo $i | awk '{print $2}'`

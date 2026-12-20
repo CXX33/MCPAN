@@ -92,7 +92,7 @@ scaling to the full dataset on a cluster.
 headers of each `work.sh`): `extract_*.py`, `format*.py`,
 `correct_*.py`, `01_random_cent1/2.py`, `02_format_for_find_diff.py`,
 `03.TE_insertions_genotype.pl`, `combine_*.py`, `add_GO_infor.py`,
-`extract_function.py`, `format_vcf*.py`, `filter_vcf_ad.py`, etc.
+`extract_function.py`, `format_vcf*.py`, etc.
 
 > **Recommended**: record exact software versions before publication
 > (see the `# Recommended:` line in each workflow header).

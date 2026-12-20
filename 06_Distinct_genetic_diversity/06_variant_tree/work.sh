@@ -72,7 +72,7 @@ iqtree2 -s MS_MC_res.4d_snp.min4.phy -m MFP -B 1000  -bnni  --prefix MS_MC -o P1
 for i in InDel SV TE
 do
 	format.py ../population.${i}.vcf ${i}.format.vcf
-	python3 vcf2phylip.py -i ${i}.format.vcf -o ${i}
+	python3 vcf_to_binary_phylip.py -i ${i}.format.vcf -o ${i}
 	iqtree2 -s ${i}.format.min4.phy -m MFP -B 1000  -bnni -o P14 --prefix ${i} --mem 10GB -T AUTO -redo
 done
 

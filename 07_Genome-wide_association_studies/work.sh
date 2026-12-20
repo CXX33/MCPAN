@@ -63,7 +63,7 @@
 vcf=MS_population_SV.vcf
 spe=MS_population_SV
 ## plink
-plink  --vcf $vcf --recode12 --allow-extra-chr --geno 0.2 --maf 0.01 --allow-no-sex --biallelic-only --out $spe
+plink  --vcf $vcf --recode12 --allow-extra-chr --geno 0.2 --maf 0.05 --allow-no-sex --biallelic-only --out $spe
 # pca
 plink  --file $spe  --indep-pairwise 50 5 0.2 --recode vcf-iid --out ${spe}_LDpruned
 plink --allow-extra-chr --file ${spe} --recode vcf-iid --extract ${spe}_LDpruned.prune.in --out ${spe}_LDpruned
@@ -77,7 +77,7 @@ plink --file ${spe} --allow-extra-chr --recode 12 --output-missing-genotype 0 --
 plink --tfile ${spe} --recode --out ${spe}
 plink --make-bed --out ${spe} --vcf $vcf
 # calculating significance thresholds for SV
-java -Xmx4g -jar /path_to/gec/gec.jar  --effect-number --linkage-file ${spe} --genome --out ${spe} --maf 0.01 ###GEC
+java -Xmx4g -jar /path_to/gec/gec.jar  --effect-number --linkage-file ${spe} --genome --out ${spe} --maf 0.05 ###GEC
 export PERMGWAS_PY=/path/to/permGWAS/permGWAS.py
 
 bash run_permGWAS.sh input/SNP.h5 input/trait.csv trait \

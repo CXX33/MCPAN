@@ -48,7 +48,7 @@ the workflows.
 
 **01_Genome_assembly**
 - kmerfreq / GCE (genome survey)
-- hifiasm (>= 0.16.1 for --ont/--ul)
+- hifiasm (record the exact version used for each assembly mode; ONT-only mode requires v0.21.0 or later)
 - bwa (0.7.x), samtools (1.17)
 - Juicer 1.6 (CPU), 3D-DNA (run-asm-pipeline), Juicebox
 - HiC-Pro 2.11.4, HiCPlotter (Python 2)

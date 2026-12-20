@@ -15,7 +15,7 @@ ln -s /path_to/denovo/${i}/GeneMark-ET/genemark_out/${i}.genemark.gff3
 #other
 grep -v "^$" /path_to/transcript/${i}/stringtie_out/transcripts.fasta.transdecoder.genome.gff3|sed 's/transdecoder/OTHER_PREDICTION/g' > transcripts_stringtie.gff3
 #merge
-cat augustus_evm.gff snap_evm.gff3  ${i}.genemark.gff3  transcripts_stringtie.gff3 > evm_denovo.gff3
+#cat augustus_evm.gff snap_evm.gff3  ${i}.genemark.gff3  transcripts_stringtie.gff3 > evm_denovo.gff3 # Exclude GeneMark-ET predictions if they do not pass manual inspection.
 cat augustus_evm.gff snap_evm.gff3  transcripts_stringtie.gff3 > evm_denovo.gff3
 #maker
 ln -s /path_to/homologous/${i}/${i}.exonerate.gff3

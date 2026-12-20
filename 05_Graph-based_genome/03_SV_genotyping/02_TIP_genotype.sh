@@ -175,7 +175,8 @@ $script/difference.py TIP.SV.filter.index MC_MS_total.SV.final.vcf MC_MS.SV.tmp.
 less -S TIP.SV.filter.vcf  | grep -v "#" > TIP.SV.tmp.vcf
 cat MC_MS.SV.tmp.vcf TIP.SV.tmp.vcf | sort -k1n -k2n,2 > MC_MS.final.tmp.vcf
 cat header MC_MS.final.tmp.vcf > MC_MS.SV.has_mullic.vcf
-$script/format_mullic.py MC_MS.SV.has_mullic.vcf MC_MS.SV.format_mullic.vcf
+bcftools norm -m -any --multi-overlaps . -Ov \
+    -o MC_MS.SV.format_mullic.vcf MC_MS.SV.has_mullic.vcf
 rm *tmp.vcf
 quick_qsub =plink= {-q cu -l nodes=1:ppn=5} "plink --vcf MC_MS.SV.format_mullic.vcf  --allow-extra-chr --geno 0.2 --mac 10 --recode vcf-iid --biallelic-only --out MC_MS.SV.update"
 bcftools stats MC_MS.SV.update.vcf > MC_MS.SV.update.vcf.stat

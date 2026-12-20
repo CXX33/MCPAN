@@ -87,10 +87,10 @@ best_hit.py sv_TE.out sv_TE.best.hit.out
 # Categories
 less -S sv_TE.out | grep '^chr' | awk '{print $1}' | sort | uniq > sv_aligned_te.xls
 SV_TE_coverage.py ins_del.info total.raw_TE.format.info sv_TE.out sv_TE_raw.coverage.xls
-less -S sv_TE_raw.coverage.xls | awk '$2>=0.8' | awk '$4>=0.8' > complete_SV_TE.txt
-less -S sv_TE_raw.coverage.xls | awk '$2<0.8' | awk '$4>=0.8' > SV_contain.txt
-less -S sv_TE_raw.coverage.xls | awk '$2>=0.8' | awk '$4<0.8' > TE_contain.txt
-less -S sv_TE_raw.coverage.xls | awk '$2<0.8' | awk '$4<0.8' > overlap_SV_TE.txt
+awk 'NR>1 && $2>=0.8 && $4>=0.8' sv_TE_raw.coverage.xls > complete_SV_TE.txt
+awk 'NR>1 && $2<0.8  && $4>=0.8' sv_TE_raw.coverage.xls > SV_contain.txt
+awk 'NR>1 && $2>=0.8 && $4<0.8'  sv_TE_raw.coverage.xls > TE_contain.txt
+awk 'NR>1 && $2<0.8  && $4<0.8'  sv_TE_raw.coverage.xls > overlap_SV_TE.txt
 
 # LTR subfamily
 less -S sv_TE_raw.coverage.xls | grep 'LTR'  | awk '{print $3}' | sort | uniq > LTR_SV.xls

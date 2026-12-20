@@ -128,6 +128,8 @@ done
 vcf=`awk '{printf "%s ", $0}' vcf.list`
 INV_vcf=`awk '{printf "%s ", $0}' INV.vcf.list`
 TRANS_vcf=`awk '{printf "%s ", $0}' TRANS.vcf.list`
+# Sites without SV calls from SyRI were provisionally assigned reference genotypes (-0).
+# These assignments are subsequently validated by BLAST alignment of sequences flanking the SV breakpoints.
 echo "bcftools merge  -0 --threads 12 $vcf -o ins_del.merge.vcf" > ins_del.merge.sh
 echo "bcftools merge  -0 --threads 12 $INV_vcf -o INV.merge.vcf" > INV.merge.sh
 echo "bcftools merge  -0 --threads 12 $TRANS_vcf -o TRANS.merge.vcf" > TRANS.merge.sh

@@ -56,5 +56,6 @@ hifiasm -o ont_only -t 32 --ont $ont/ont.fq.gz -r 5 -n 15 -l 2 --dual-scaf --pri
 ### hifi only
 hifiasm -o hifi_only -t 32  -r 10 -n 15 -l 2 --dual-scaf --primary  $hifi/hifi.fq.gz
 ### hifi-ont 
+# ONT-only mode was introduced in v0.21.0.
 hifiasm -o hifi_ont_all -t 14 --ul $ont/ont.fq.gz $hifi/hifi.fq.gz  -r 4 --primary --hg-size 390m
 

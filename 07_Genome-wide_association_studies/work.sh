@@ -77,7 +77,14 @@ plink --file ${spe} --allow-extra-chr --recode 12 --output-missing-genotype 0 --
 plink --tfile ${spe} --recode --out ${spe}
 plink --make-bed --out ${spe} --vcf $vcf
 # calculating significance thresholds for SV
-java -Xmx4g -jar /path_to/gec/gec.jar  --effect-number --linkage-file ${spe} --genome --out ${spe} --maf 0.01
+java -Xmx4g -jar /path_to/gec/gec.jar  --effect-number --linkage-file ${spe} --genome --out ${spe} --maf 0.01 ###GEC
+export PERMGWAS_PY=/path/to/permGWAS/permGWAS.py
+
+bash run_permGWAS.sh input/SNP.h5 input/trait.csv trait \
+    input/SNP_kinship.csv input/SNP_PCA.csv input/SNP.qqman output/SNP/trait
+
+bash run_permGWAS.sh input/SV.h5 input/trait.csv trait \
+    input/SV_kinship.csv input/SV_PCA.csv input/SV.qqman output/SV/trait ### permGWAS
 ## GWAS
 PCA=PCA_SV.txt
 kinf=${spe}.kinf

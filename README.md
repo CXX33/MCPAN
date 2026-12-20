@@ -10,20 +10,20 @@ GWAS).
 
 ## 1. Content
 
-The repository is organised into seven analysis modules. Each module
-directory contains a `work.sh` that provides the **complete runnable
-pipeline with small test datasets** (paths and example inputs included)
-so that every step can be reproduced on a standard desktop before
-scaling to the full dataset on a cluster.
+The repository is organised into seven analysis modules. The module
+subdirectories contain shell scripts and custom programs documenting
+individual analysis steps. Users should configure input paths, software
+installations and cluster-specific job submission commands before running
+the workflows.
 
 | Module | Workflow |
 |--------|----------|
 | `01_Genome_assembly` | Genome survey (K-mer), de novo assembly (hifiasm), Hi-C anchoring (Juicer/3D-DNA), genetic-map anchoring (ALLMAPS), gap filling, polishing (Pilon), BUSCO assessment |
 | `02_Genome_annotation` | Repeat masking (EDTA), transcriptome-based gene prediction (StringTie/TransDecoder, Cufflinks, Trinity, PASA), ab initio prediction (SNAP/AUGUSTUS/GeneMark-ET), functional annotation (InterProScan, BLAST) |
-| `03_Pan_genome` | Whole-genome SV identification (SYRI), graph-based SV genotyping (vg), flanking-sequence TE-insertion genotyping (ITIP), TE-related SV classification |
+| `03_Pan_genome` | Whole-genome synteny analysis (SyRI/plotsr) and gene-family identification (OrthoFinder) |
 | `04_Centromere_analysis` | CmSat354 centromeric satellite composition and variant-site analysis |
-| `05_Graph-based_genome` | Pangenome graph construction and SV genotyping (vg) |
-| `06_Distinct_genetic_diversity` | Polymorphic-variant counting, phylogenetic trees (4d-SNP/InDel/SV/TE), TE insertion-time estimation (GEVA) |
+| `05_Graph-based_genome` | Whole-genome SV identification (SyRI), variation graph construction and SV genotyping (vg), and TE-insertion genotyping (ITIPs) |
+| `06_Distinct_genetic_diversity` | TE-related SV classification, population frequency differences, variant counts, diversity, LD, phylogeny, heritability, demographic history and variant-age estimation |
 | `07_Genome-wide_association_studies` | GWAS of traits against SV genotypes (EMMAX) |
 
 > **Test data**: partial/small test datasets and the commands to run them
@@ -107,16 +107,19 @@ headers of each `work.sh`): `extract_*.py`, `format*.py`,
 (most are available via conda/bioconda).
 3. Adjust the absolute paths (`/path_to/...`, `/home/...`) inside each
 `work.sh` to your local installation.
-4. Expected installation time on a normal desktop: **< 30 minutes**
-(excluding conda environment creation / download time).
+4. Workflow execution: The shell scripts document the commands used for the individual analysis
+steps. Inspect each script, supply the required input files and configure
+the software paths before execution. For example, the genome assembly
+commands are located in `01_Genome_assembly/02_contig/work.sh`.
 
----
-
+Full-scale analyses require appropriate computational resources and
+access to the input sequencing and reference data.
+```
 ## 4. Demo / Reproduction
 
-- Each `Content/<module>/work.sh` runs the module pipeline on a **small
-test dataset** (input paths and example sample IDs are embedded in the
-script).
+- To reproduce the reported analyses, use the corresponding versions of
+the input data, software, parameter settings and custom scripts described
+in the Methods and the workflow documentation.
 - Run, e.g.:
 bash Content/01_Genome_assembly/work.sh
 
